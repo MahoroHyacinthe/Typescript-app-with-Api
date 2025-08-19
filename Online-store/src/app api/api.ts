@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const Api = axios.create({
-    baseURL: 'https://dummyjson.com/products',
+    baseURL: 'https://dummyjson.com/',
     timeout:10000,
 })
 export default Api

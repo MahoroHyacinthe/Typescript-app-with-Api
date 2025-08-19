@@ -1,7 +1,13 @@
-export interface product {
-    id:number;
-    name:string;
-    cost:number
+export interface Product {
+    id: number;            
+    name: string;         
+    cost: number;            
+    category: string;       
+    stock: number;          
+    thumbnail: string;       
+    rating: number;          
+    description: string;     
+    brand: string;           
+    discountPercentage: number;
 }
-
-export type newproduct = Omit<product,"id"> 
+export type Newproduct = Omit<Product,"id"> 

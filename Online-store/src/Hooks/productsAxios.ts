@@ -1,12 +1,12 @@
-import { useState,useEffect } from "react";
+import { useState, } from "react";
 import axios,{ AxiosError } from "axios";
-import { product } from "../types/types";
+import type { Product } from "../types/types";
 
 const API_URL ="https://dummyjson.com/products"
 
  export function useProducts(){
 
-    const [Product,setProduct] = useState<product[]>([]);
+    const [products,setProducts] = useState<Product[]>([]);
     const [loading,setLoading] = useState<boolean>(false)
     const [error,setError] = useState<string | null>(null)
 
@@ -30,25 +30,52 @@ const API_URL ="https://dummyjson.com/products"
     // get all products
 
 
+
     const fetchProducts = async () =>{
-        const data = await dataRequest<product[]>(axios.get(API_URL))
-        setProduct(data)
+        const data = await dataRequest<{ products: any[]}>(axios.get(API_URL))
+        const filteredprods:Product[]=data.products.map(p=>({
+            id: p.id,
+            name: p.title,
+            cost: p.price,
+            category: p.category,
+            stock: p.stock,
+            thumbnail: p.thumbnail,
+            rating: p.rating,
+            description: p.description,
+            brand: p.brand,
+            discountPercentage: p.discountPercentage
+        }))
+ 
+        setProducts(filteredprods)
     }
 
-    //get single product
+    //get single products
 
-    const getProduct = async (id:number) =>{
-        return await dataRequest<product>(axios.get(`${API_URL}/${id}`))
+    const getProduct = async (id:number): Promise<Product> =>{
+        const data = await dataRequest<any>(axios.get(`${API_URL}/${id}`))
+        
+        return {
+
+            id: data.id,
+            name: data.title,
+            cost: data.price,
+            category: data.category,
+            stock: data.stock,
+            thumbnail: data.thumbnail,
+            rating: data.rating,
+            description: data.description,
+            brand: data.brand,
+            discountPercentage: data.discountPercentage
+        }
     }
 
-    // create new user 
+    // cr
 
     return {
         error,
-        Product,
+        products,
         loading,
         fetchProducts,
         getProduct,
     }
-
  }
