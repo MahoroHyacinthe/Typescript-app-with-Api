@@ -1,11 +1,6 @@
 import React from "react";
 import type { Product } from "../types/types";
 
-const removeItem=()=>{
-   console.log("Im clicked")
-
-}
-
 
 interface Props {
   product: Product;
@@ -14,6 +9,7 @@ interface Props {
 }
 
 const SingleProduct: React.FC<Props> = ({ product, onClose, remove }) => {
+
   return (
     <div className="fixed inset-0 backdrop-blur-sm flex items-center justify-center">
       <div className="bg-white rounded-2xl shadow-lg p-5 w-full max-w-md">
@@ -37,15 +33,15 @@ const SingleProduct: React.FC<Props> = ({ product, onClose, remove }) => {
 
           <button
             onClick={onClose}
-            className="mt-4 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+            className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
           >
             Close
           </button>
           <button
-            onÇlick={remove}
-            className="mt-4 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600"
+            onClick={remove}
+            className="mt-4 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
           >
-            edit
+            Delete
           </button>
 
         </div>

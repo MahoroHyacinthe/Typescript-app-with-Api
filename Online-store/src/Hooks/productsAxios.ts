@@ -32,11 +32,11 @@ const API_URL ="https://dummyjson.com/products"
 
 
     const fetchProducts = async () =>{
-        const data = await dataRequest<{ products: any[]}>(axios.get(API_URL))
+        const data = await dataRequest<{ products: Product[]}>(axios.get(API_URL))
         const filteredprods:Product[]=data.products.map(p=>({
             id: p.id,
-            name: p.title,
-            cost: p.price,
+            name: p.name,
+            cost: p.cost,
             category: p.category,
             stock: p.stock,
             thumbnail: p.thumbnail,
@@ -52,13 +52,13 @@ const API_URL ="https://dummyjson.com/products"
     //get single products
 
     const getProduct = async (id:number): Promise<Product> =>{
-        const data = await dataRequest<any>(axios.get(`${API_URL}/${id}`))
+        const data = await dataRequest<Product>(axios.get(`${API_URL}/${id}`))
         
         return {
 
             id: data.id,
-            name: data.title,
-            cost: data.price,
+            name:data.name,
+            cost:data.cost,
             category: data.category,
             stock: data.stock,
             thumbnail: data.thumbnail,
@@ -69,7 +69,12 @@ const API_URL ="https://dummyjson.com/products"
         }
     }
 
-    // cr
+    // remove product 
+
+    const deleteProduct = async (id:number)=>{
+          await dataRequest(axios.delete(`${API_URL}/${id}`))
+          setProducts(prev=>prev.filter(product=>product.id !== id))
+    }
 
     return {
         error,
@@ -77,5 +82,6 @@ const API_URL ="https://dummyjson.com/products"
         loading,
         fetchProducts,
         getProduct,
+        deleteProduct
     }
  }

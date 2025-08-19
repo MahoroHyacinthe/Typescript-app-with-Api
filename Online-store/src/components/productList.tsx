@@ -7,12 +7,12 @@ interface Props {
   refreshKey: number;
 }
 
-const ProductList: React.FC<Props> = ({ onSelectProduct, refreshKey }) => {
-  const { products, loading, error, fetchProducts } = useProducts();
+const ProductList: React.FC<Props> = ({...Props }) => {
+  const { products, loading, error, fetchProducts, } = useProducts();
 
   useEffect(() => {
     fetchProducts();
-  }, [refreshKey]);
+  }, [Props.refreshKey]);
 
   if (loading) return <div className="text-center p-4">Loading products...</div>;
   if (error) return <div className="text-red-500 text-center p-4">{error}</div>;
@@ -24,7 +24,7 @@ const ProductList: React.FC<Props> = ({ onSelectProduct, refreshKey }) => {
         <div
           key={product.id}
           className="bg-white rounded-2xl shadow p-4 cursor-pointer hover:shadow-lg transition"
-          onClick={() => onSelectProduct(product)}
+          onClick={() => Props.onSelectProduct(product)}
         >
           <img
             src={product.thumbnail}
@@ -35,7 +35,7 @@ const ProductList: React.FC<Props> = ({ onSelectProduct, refreshKey }) => {
           <p className="text-sm text-gray-500">{product.category}</p>
           <p className="font-semibold mt-1">${product.cost}</p>
           <p className="text-sm mt-1">
-            Stock:<span className={product.stock > 0 ? "text-green-500" : "text-red-500"}>{product.stock}</span>
+          Stock:<span className={product.stock > 0 ? "text-green-500" : "text-red-500"}>{product.stock}</span>
           </p>
           <p className="text-sm mt-1">Rating: {product.rating}</p>
         </div>
