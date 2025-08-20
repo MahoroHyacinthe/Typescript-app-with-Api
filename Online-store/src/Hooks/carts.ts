@@ -21,8 +21,8 @@ const cartRequest = async<T>(promise:Promise<{data:T}>):Promise<T>=>{
     const cartResponse = await promise
     return cartResponse.data
   }catch(error){
-    const AxiosError = error as AxiosError
-    setError(AxiosError.message||"unable to access cart")
+    const err = error as AxiosError
+    setError(err.message||"unable to access cart")
     throw error
   }finally{
     setLoading(false)
@@ -35,12 +35,29 @@ const cartRequest = async<T>(promise:Promise<{data:T}>):Promise<T>=>{
     setCart(data)
     return data
 }
+
+
+    const addToCart = async(userId:number ,productId:number, quantity:number )=>{
+      const data = await cartRequest<Cart>(axios.post(`${cartApi}/add`,{
+          userId,
+          products:[{    
+                  id:productId,
+                  quantity: quantity,
+                }
+          ],
+      }))
+      setCart(data)
+      return data
+    }
+
+
+
       return {
         error,
         cart,
         loading,
         fetchCart,
-
+        addToCart,
       }
 }
 export default useCart

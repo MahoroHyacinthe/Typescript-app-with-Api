@@ -28,12 +28,12 @@ const ProductList: React.FC<Props> = ({...Props }) => {
         >
           <img
             src={product.thumbnail}
-            alt={product.name}
+            alt={product.title}
             className="w-full h-40 object-cover rounded-xl mb-2"
           />
-          <h2 className="text-lg font-bold">{product.name}</h2>
+          <h2 className="text-lg font-bold">{product.title}</h2>
           <p className="text-sm text-gray-500">{product.category}</p>
-          <p className="font-semibold mt-1">${product.cost}</p>
+          <p className="font-semibold mt-1">${product.price}</p>
           <p className="text-sm mt-1">
           Stock:<span className={product.stock > 0 ? "text-green-500" : "text-red-500"}>{product.stock}</span>
           </p>

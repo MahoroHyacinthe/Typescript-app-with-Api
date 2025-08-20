@@ -35,8 +35,8 @@ const API_URL ="https://dummyjson.com/products"
         const data = await dataRequest<{ products: Product[]}>(axios.get(API_URL))
         const filteredprods:Product[]=data.products.map(p=>({
             id: p.id,
-            name: p.name,
-            cost: p.cost,
+            title: p.title,
+            price: p.price,
             category: p.category,
             stock: p.stock,
             thumbnail: p.thumbnail,
@@ -57,8 +57,8 @@ const API_URL ="https://dummyjson.com/products"
         return {
 
             id: data.id,
-            name:data.name,
-            cost:data.cost,
+            title:data.title,
+            price:data.price,
             category: data.category,
             stock: data.stock,
             thumbnail: data.thumbnail,
